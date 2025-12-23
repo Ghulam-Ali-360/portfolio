@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NexusDigital - Ultra-modern web development agency specializing in high-performance digital solutions.">
+    <meta name="keywords" content="Web Development, UI/UX Design, SEO, Agency, NexusDigital">
+    <title>NexusDigital | Crafting Digital Experiences</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ========================================
+        CSS VARIABLES & THEMES
+        ========================================
+        */
+        :root {
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --accent: #ff007a;
+            --bg: #050505;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text: #ffffff;
+            --text-dim: #a0a0a0;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --container-padding: 10%;
+            --section-padding: 100px 10%;
+            --mobile-padding: 20px 15px;
+        }
+
+        [data-theme="light"] {
+            --bg: #f8f9fa;
+            --card-bg: rgba(0, 0, 0, 0.03);
+            --text: #1a1a1a;
+            --text-dim: #555555;
+            --glass: rgba(0, 0, 0, 0.02);
+            --glass-border: rgba(0, 0, 0, 0.1);
+        }
+
+        /* ========================================
+        BASE STYLES
+        ========================================
+        */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; border-radius: 8px; }
+        section { 
+            padding: var(--section-padding); 
+            position: relative;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 242, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 242, 255, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========================================
+        HEADER & NAV
+        ========================================
+        */
+        nav {
+            position: fixed;
+            top: 0; 
+            width: 100%;
+            z-index: 1000;
+            padding: 20px var(--container-padding);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 15px var(--container-padding);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 1001;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding: 5px 0;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links a:hover { 
+            color: var(--primary); 
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .mobile-toggle { 
+            display: none; 
+            cursor: pointer; 
+            z-index: 1001;
+        }
+
+        /* ========================================
+        HERO SECTION
+        ========================================
+        */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, rgba(112, 0, 255, 0.1) 0%, transparent 50%);
+            padding: 120px var(--container-padding) 80px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: var(--text-dim);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .hero-btns { 
+            display: flex; 
+            gap: 20px; 
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stats-grid {
+            display: flex;
+            gap: clamp(30px, 5vw, 50px);
+            margin-top: 80px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0 15px;
+        }
+
+        .stat-item h3 { 
+            font-size: clamp(2rem, 5vw, 2.5rem); 
+            color: var(--primary); 
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        /* ========================================
+        SERVICES
+        ========================================
+        */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 { 
+            font-size: clamp(2rem, 5vw, 2.5rem); 
+            margin-bottom: 15px; 
+            line-height: 1.2;
+        }
+        
+        .section-title p { 
+            color: var(--text-dim); 
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            padding: 40px 30px;
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-icon {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-dim);
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        /* ========================================
+        PORTFOLIO
+        ========================================
+        */
+        .filter-btns {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 10px 24px;
+            border-radius: 50px;
+            color: var(--text);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .filter-btn.active { 
+            background: var(--primary); 
+            color: #000; 
+            border-color: var(--primary);
+        }
+
+        .filter-btn:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            height: 300px;
+        }
+
+        .portfolio-img {
+            transition: transform 0.5s ease;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: linear-gradient(45deg, #121212, #2a2a2a);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-overlay { bottom: 0; }
+        .portfolio-item:hover .portfolio-img { transform: scale(1.1); }
+
+        /* ========================================
+        TESTIMONIALS (CAROUSEL)
+        ========================================
+        */
+        #testimonials {
+            margin: 0 var(--container-padding);
+            border-radius: 40px;
+            overflow: hidden;
+        }
+
+        .testimonials-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .testimonial-card {
+            min-width: 100%;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .testimonial-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .client-img { 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 50%; 
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+
+        /* ========================================
+        ABOUT & TEAM
+        ========================================
+        */
+        .about-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .team-member { 
+            text-align: center;
+            padding: 20px;
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        .team-member:hover {
+            background: var(--glass);
+        }
+
+        .team-member img { 
+            width: 100%;
+            aspect-ratio: 1/1; 
+            object-fit: cover; 
+            margin-bottom: 15px; 
+            border-radius: 15px;
+            filter: grayscale(100%); 
+            transition: 0.3s; 
+        }
+        
+        .team-member:hover img { 
+            filter: grayscale(0%); 
+            transform: scale(1.05);
+        }
+
+        /* ========================================
+        CONTACT
+        ========================================
+        */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text);
+            outline: none;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 242, 255, 0.2);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .contact-detail i {
+            color: var(--primary);
+        }
+
+        /* ========================================
+        SKILLS & PROCESS
+        ========================================
+        */
+        .skills-container { 
+            margin-top: 50px; 
+        }
+        
+        .skill-item {
+            margin-bottom: 30px;
+        }
+        
+        .skill-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .skill-bar-bg { 
+            width: 100%; 
+            height: 8px; 
+            background: var(--glass); 
+            border-radius: 10px; 
+            overflow: hidden;
+        }
+        
+        .skill-progress { 
+            height: 100%; 
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px; 
+            width: 0%; 
+            transition: 1.5s ease-in-out; 
+        }
+
+        /* ========================================
+        FOOTER
+        ========================================
+        */
+        footer {
+            padding: 80px var(--container-padding) 40px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo { 
+            font-size: 1.8rem; 
+            font-weight: 800; 
+            margin-bottom: 15px; 
+        }
+        
+        .footer-links h4 { 
+            margin-bottom: 20px; 
+            color: var(--primary); 
+            font-size: 1.1rem;
+        }
+        
+        .footer-links li { 
+            margin-bottom: 12px; 
+            color: var(--text-dim);
+            transition: var(--transition);
+        }
+        
+        .footer-links li:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .newsletter input {
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--glass);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: black;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            place-items: center;
+            cursor: pointer;
+            z-index: 100;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 242, 255, 0.3);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 242, 255, 0.4);
+        }
+
+        /* ========================================
+        CHAT WIDGET
+        ========================================
+        */
+        #chat-widget {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 100;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            padding: 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+        }
+
+        #chat-widget:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        /* ========================================
+        MOBILE RESPONSIVENESS
+        ========================================
+        */
+        @media (max-width: 1100px) {
+            :root {
+                --container-padding: 5%;
+                --section-padding: 80px 5%;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --container-padding: 20px;
+                --section-padding: 60px 20px;
+            }
+            
+            #hero {
+                padding: 100px 20px 60px;
+            }
+            
+            nav {
+                padding: 15px 20px;
+            }
+            
+            nav.scrolled {
+                padding: 12px 20px;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0; 
+                right: -100%;
+                height: 100vh; 
+                width: 280px;
+                background: var(--bg);
+                flex-direction: column;
+                justify-content: center;
+                align-items: flex-start;
+                padding: 80px 40px;
+                transition: 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+                border-left: 1px solid var(--glass-border);
+                z-index: 1000;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.3);
+            }
+
+            .nav-links.active { 
+                right: 0; 
+            }
+            
+            .nav-links a {
+                font-size: 1.2rem;
+                padding: 10px 0;
+                width: 100%;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+            
+            .nav-links li:last-child a {
+                border-bottom: none;
+            }
+            
+            .mobile-toggle { 
+                display: block; 
+            }
+            
+            .about-split, 
+            .contact-container { 
+                grid-template-columns: 1fr; 
+                gap: 40px;
+            }
+            
+            .team-grid { 
+                grid-template-columns: 1fr; 
+                max-width: 350px;
+                margin: 0 auto;
+            }
+            
+            .services-grid,
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-item {
+                height: 250px;
+            }
+            
+            .stats-grid { 
+                flex-direction: column;
+                gap: 40px;
+                margin-top: 60px;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .filter-btns {
+                gap: 8px;
+            }
+            
+            .filter-btn {
+                padding: 8px 18px;
+                font-size: 0.85rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .service-card {
+                padding: 30px 25px;
+            }
+            
+            #chat-widget {
+                bottom: 90px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .section-title {
+                margin-bottom: 40px;
+            }
+            
+            .testimonial-card {
+                padding: 30px 25px;
+            }
+            
+            .contact-form {
+                padding: 30px 25px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --container-padding: 15px;
+                --section-padding: 50px 15px;
+            }
+            
+            #hero {
+                padding: 90px 15px 50px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.8rem;
+            }
+            
+            .service-card h3 {
+                font-size: 1.2rem;
+            }
+            
+            .portfolio-overlay {
+                padding: 20px;
+            }
+            
+            .portfolio-overlay h3 {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ========================================
+        MOBILE MENU OVERLAY
+        ========================================
+        */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ========================================
+        LOADING ANIMATION
+        ========================================
+        */
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ========================================
+        FORM STATUS MESSAGE
+        ========================================
+        */
+        .form-status {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .form-status.success {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            color: #00ff88;
+            display: block;
+        }
+
+        .form-status.error {
+            background: rgba(255, 0, 76, 0.1);
+            border: 1px solid rgba(255, 0, 76, 0.3);
+            color: #ff004c;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="back-to-top" id="backToTop">
+        <i data-lucide="arrow-up"></i>
+    </div>
+
+    <div id="chat-widget" title="Start Chat">
+        <i data-lucide="message-square" style="color: white;"></i>
+    </div>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <nav id="navbar">
+        <a href="#" class="logo">NexusDigital</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li>
+                <button class="theme-toggle" id="themeToggle">
+                    <i data-lucide="moon" id="themeIcon"></i>
+                </button>
+            </li>
+        </ul>
+        <div class="mobile-toggle" id="mobileToggle">
+            <i data-lucide="menu" id="menuIcon"></i>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content reveal">
+                <h1>Crafting Digital <br><span style="color: var(--primary);">Experiences</span> That Convert</h1>
+                <p>Full-service web development agency specializing in modern web solutions, tailored for the future of business. We build high-performance websites and applications that drive results.</p>
+                <div class="hero-btns">
+                    <a href="#portfolio" class="btn btn-primary">View Our Work</a>
+                    <a href="#contact" class="btn btn-outline">Get Free Consultation</a>
+                </div>
+            </div>
+
+            <div class="stats-grid reveal">
+                <div class="stat-item">
+                    <h3 class="counter" data-target="200">0</h3>
+                    <p>Projects Done</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="98">0</h3>
+                    <p>Happy Clients %</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="15">0</h3>
+                    <p>Awards Won</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Our Expert Services</h2>
+                <p>Elevating your brand through cutting-edge technology and creative solutions tailored to your business needs.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card glass-card reveal">
+                    <div class="service-icon"><i data-lucide="code-2" size="40"></i></div>
+                    <h3>Web Development</h3>
+                    <p>Custom-built, scalable web applications using the latest frameworks and performance optimization techniques for speed and reliability.</p>
+                </div>
+                <div class="service-card glass-card reveal">
+                    <div class="service-icon"><i data-lucide="palette" size="40"></i></div>
+                    <h3>UI/UX Design</h3>
+                    <p>User-centric design focused on aesthetic beauty and seamless intuitive functionality that enhances user engagement and satisfaction.</p>
+                </div>
+                <div class="service-card glass-card reveal">
+                    <div class="service-icon"><i data-lucide="shopping-cart" size="40"></i></div>
+                    <h3>E-commerce</h3>
+                    <p>Robust online stores designed to maximize conversions and simplify management with integrated payment and inventory systems.</p>
+                </div>
+                <div class="service-card glass-card reveal">
+                    <div class="service-icon"><i data-lucide="trending-up" size="40"></i></div>
+                    <h3>SEO Optimization</h3>
+                    <p>Strategic search engine optimization to put your brand in front of the right audience and improve your online visibility.</p>
+                </div>
+                <div class="service-card glass-card reveal">
+                    <div class="service-icon"><i data-lucide="smartphone" size="40"></i></div>
+                    <h3>Mobile Apps</h3>
+                    <p>Cross-platform mobile experiences that feel native and perform perfectly on both iOS and Android devices.</p>
+                </div>
+                <div class="service-card glass-card reveal">
+                    <div class="service-icon"><i data-lucide="zap" size="40"></i></div>
+                    <h3>Brand Strategy</h3>
+                    <p>Defining your voice and visual identity to stand out in a crowded digital landscape and connect with your target audience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Selected Projects</h2>
+                <p>Our work speaks louder than words. Explore our portfolio of successful digital transformations.</p>
+            </div>
+
+            <div class="filter-btns reveal">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="app">Mobile</button>
+                <button class="filter-btn" data-filter="design">Branding</button>
+            </div>
+
+            <div class="portfolio-grid reveal">
+                <div class="portfolio-item" data-category="web">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="FinTech Dashboard" class="portfolio-img" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <h3>FinTech Dashboard</h3>
+                        <p>Web Application • React • Node.js</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="app">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" alt="Eco-Track App" class="portfolio-img" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <h3>Eco-Track App</h3>
+                        <p>Mobile App • React Native • Firebase</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="web">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=800&q=80" alt="Luxe Real Estate" class="portfolio-img" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <h3>Luxe Real Estate</h3>
+                        <p>Web Design • Vue.js • WordPress</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="design">
+                    <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=800&q=80" alt="Nova Branding" class="portfolio-img" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <h3>Nova Branding</h3>
+                        <p>Visual Identity • Brand Strategy</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="web">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="SaaS Platform" class="portfolio-img" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <h3>SaaS Platform</h3>
+                        <p>Full Stack Dev • Next.js • MongoDB</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="app">
+                    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80" alt="Health Pulse" class="portfolio-img" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <h3>Health Pulse</h3>
+                        <p>Fitness App • Flutter • GraphQL</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;" class="reveal">
+                <a href="https://github.com" target="_blank" class="btn btn-outline">
+                    <i data-lucide="github"></i> View More on GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="glass-card">
+        <div class="container">
+            <div class="testimonials-container">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <div class="testimonial-card">
+                        <p>"NexusDigital transformed our vision into a reality. Their attention to detail and technical prowess is unmatched in the industry. Our website traffic increased by 200% after launch!"</p>
+                        <div class="client-info">
+                            <img src="https://i.pravatar.cc/100?u=1" alt="Sarah Jenkins" class="client-img">
+                            <div>
+                                <strong>Sarah Jenkins</strong><br>
+                                <span>CEO, CloudScale</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"The team delivered our e-commerce platform 2 weeks ahead of schedule. The UX has significantly boosted our conversion rates. Working with NexusDigital was a game-changer for our business."</p>
+                        <div class="client-info">
+                            <img src="https://i.pravatar.cc/100?u=2" alt="Marcus Thorne" class="client-img">
+                            <div>
+                                <strong>Marcus Thorne</strong><br>
+                                <span>Founder, UrbanWear</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"From concept to deployment, NexusDigital exceeded our expectations at every step. Their strategic approach to our digital transformation resulted in a 150% ROI within the first quarter."</p>
+                        <div class="client-info">
+                            <img src="https://i.pravatar.cc/100?u=3" alt="Jessica Park" class="client-img">
+                            <div>
+                                <strong>Jessica Park</strong><br>
+                                <span>Marketing Director, TechNova</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: center; gap: 10px; margin-top: 30px;">
+                    <button class="testimonial-nav" id="prevTestimonial" style="background: none; border: none; color: var(--text); cursor: pointer;">
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+                    <button class="testimonial-nav" id="nextTestimonial" style="background: none; border: none; color: var(--text); cursor: pointer;">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="about-split reveal">
+                <div class="about-text">
+                    <h2 style="font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 20px;">We Are A <span style="color: var(--secondary);">Results-Driven</span> Creative Agency</h2>
+                    <p style="margin-bottom: 20px; line-height: 1.8;">Founded in 2018, NexusDigital has been at the forefront of digital transformation. We don't just build websites; we build engines for growth. Our team of experts combines technical excellence with creative vision to deliver solutions that perform.</p>
+                    
+                    <div class="skills-container">
+                        <div class="skill-item">
+                            <div class="skill-label"><span>Web Development</span><span>95%</span></div>
+                            <div class="skill-bar-bg"><div class="skill-progress" data-width="95%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label"><span>UI/UX Design</span><span>90%</span></div>
+                            <div class="skill-bar-bg"><div class="skill-progress" data-width="90%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label"><span>SEO Strategy</span><span>85%</span></div>
+                            <div class="skill-bar-bg"><div class="skill-progress" data-width="85%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-grid">
+                    <div class="team-member glass-card">
+                        <img src="https://i.pravatar.cc/300?u=a" alt="Alex Rivera" loading="lazy">
+                        <h4>Alex Rivera</h4>
+                        <p>Lead Developer</p>
+                    </div>
+                    <div class="team-member glass-card">
+                        <img src="https://i.pravatar.cc/300?u=b" alt="Jordan Smith" loading="lazy">
+                        <h4>Jordan Smith</h4>
+                        <p>UI Designer</p>
+                    </div>
+                    <div class="team-member glass-card">
+                        <img src="https://i.pravatar.cc/300?u=c" alt="Elena Vance" loading="lazy">
+                        <h4>Elena Vance</h4>
+                        <p>SEO Specialist</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Let's Build Something</h2>
+                <p>Ready to start your project? Get in touch today for a free consultation.</p>
+            </div>
+
+            <div class="contact-container reveal">
+                <form class="contact-form glass-card" id="contactForm">
+                    <div class="form-status" id="formStatus"></div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <input type="text" placeholder="Your Name" id="userName" required>
+                        </div>
+                        <div>
+                            <input type="email" placeholder="Your Email" id="userEmail" required>
+                        </div>
+                    </div>
+                    <select id="serviceType">
+                        <option value="">Select Service</option>
+                        <option value="web">Web Development</option>
+                        <option value="design">UI/UX Design</option>
+                        <option value="app">Mobile Application</option>
+                        <option value="seo">SEO Optimization</option>
+                        <option value="ecommerce">E-commerce</option>
+                        <option value="branding">Brand Strategy</option>
+                    </select>
+                    <textarea rows="5" placeholder="Tell us about your project..." id="projectDetails"></textarea>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span class="loading-spinner" id="submitSpinner"></span>
+                        <span id="submitText">Send Message</span>
+                    </button>
+                </form>
+
+                <div class="contact-info">
+                    <div class="glass-card" style="padding: 30px;">
+                        <h4 style="margin-bottom: 20px;">Contact Details</h4>
+                        <div class="contact-detail">
+                            <i data-lucide="mail"></i>
+                            <div>
+                                <strong>Email</strong><br>
+                                <span>hello@nexusdigital.com</span>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <i data-lucide="phone"></i>
+                            <div>
+                                <strong>Phone</strong><br>
+                                <span>+1 (555) 000-1234</span>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <i data-lucide="map-pin"></i>
+                            <div>
+                                <strong>Address</strong><br>
+                                <span>123 Tech Avenue, San Francisco, CA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card" style="padding: 30px;">
+                        <h4 style="margin-bottom: 20px;">Working Hours</h4>
+                        <p><strong>Mon - Fri:</strong> 9:00 AM - 6:00 PM</p>
+                        <p><strong>Sat - Sun:</strong> Closed</p>
+                        <div class="social-links">
+                            <a href="#"><i data-lucide="twitter"></i></a>
+                            <a href="#"><i data-lucide="linkedin"></i></a>
+                            <a href="#"><i data-lucide="instagram"></i></a>
+                            <a href="#"><i data-lucide="facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">NexusDigital</div>
+                    <p>Pushing the boundaries of what's possible on the web since 2018. We create digital experiences that drive growth and innovation.</p>
+                    <div class="social-links" style="margin-top: 20px;">
+                        <a href="#"><i data-lucide="twitter"></i></a>
+                        <a href="#"><i data-lucide="linkedin"></i></a>
+                        <a href="#"><i data-lucide="instagram"></i></a>
+                        <a href="#"><i data-lucide="facebook"></i></a>
+                        <a href="#"><i data-lucide="github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div class="newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Stay updated with the latest tech trends and agency insights.</p>
+                    <div style="display: flex; margin-top: 15px;">
+                        <input type="email" placeholder="Email Address" id="newsletterEmail" style="margin-top: 0; border-radius: 10px 0 0 10px; border-right: none;">
+                        <button class="btn btn-primary" style="border-radius: 0 10px 10px 0; padding: 0 20px;">
+                            <i data-lucide="send"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; color: var(--text-dim); border-top: 1px solid var(--glass-border); padding-top: 30px; font-size: 0.9rem;">
+                &copy; 2024 NexusDigital Agency. All rights reserved. | Designed with <i data-lucide="heart" style="width: 16px; height: 16px; color: var(--accent);"></i> by NexusDigital
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // 1. Theme Toggle Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        // Load saved theme from localStorage
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        html.setAttribute('data-theme', savedTheme);
+        themeIcon.setAttribute('data-lucide', savedTheme === 'dark' ? 'moon' : 'sun');
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            themeIcon.setAttribute('data-lucide', newTheme === 'dark' ? 'moon' : 'sun');
+            lucide.createIcons();
+            localStorage.setItem('theme', newTheme);
+        });
+
+        // 2. Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const btt = document.getElementById('backToTop');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+                btt.style.display = 'grid';
+            } else {
+                nav.classList.remove('scrolled');
+                btt.style.display = 'none';
+            }
+        });
+
+        // 3. Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        const menuIcon = document.getElementById('menuIcon');
+
+        function toggleMobileMenu() {
+            navLinks.classList.toggle('active');
+            mobileMenuOverlay.classList.toggle('active');
+            const isActive = navLinks.classList.contains('active');
+            menuIcon.setAttribute('data-lucide', isActive ? 'x' : 'menu');
+            lucide.createIcons();
+            
+            // Prevent body scroll when menu is open
+            document.body.style.overflow = isActive ? 'hidden' : '';
+        }
+
+        mobileToggle.addEventListener('click', toggleMobileMenu);
+        mobileMenuOverlay.addEventListener('click', toggleMobileMenu);
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+                document.body.style.overflow = '';
+            });
+        });
+
+        // 4. Reveal Animations on Scroll
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Trigger skill bars if in view
+                    if(entry.target.id === 'about') {
+                        document.querySelectorAll('.skill-progress').forEach(el => {
+                            el.style.width = el.dataset.width;
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 5. Portfolio Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // 6. Stats Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const startCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const speed = 200;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 10);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+        
+        // Trigger when hero is visible
+        const heroObserver = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting) {
+                startCounters();
+                heroObserver.unobserve(entries[0].target);
+            }
+        });
+        heroObserver.observe(document.getElementById('hero'));
+
+        // 7. Testimonial Carousel
+        let currentSlide = 0;
+        const totalSlides = document.querySelectorAll('.testimonial-card').length;
+        const track = document.getElementById('testimonialTrack');
+        const prevBtn = document.getElementById('prevTestimonial');
+        const nextBtn = document.getElementById('nextTestimonial');
+
+        const updateCarousel = () => {
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        };
+
+        const nextSlide = () => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        };
+
+        const prevSlide = () => {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        };
+
+        // Auto slide every 5 seconds
+        let carouselInterval = setInterval(nextSlide, 5000);
+
+        // Pause on hover
+        document.getElementById('testimonials').addEventListener('mouseenter', () => {
+            clearInterval(carouselInterval);
+        });
+
+        document.getElementById('testimonials').addEventListener('mouseleave', () => {
+            carouselInterval = setInterval(nextSlide, 5000);
+        });
+
+        // Navigation buttons
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            clearInterval(carouselInterval);
+            carouselInterval = setInterval(nextSlide, 5000);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            clearInterval(carouselInterval);
+            carouselInterval = setInterval(nextSlide, 5000);
+        });
+
+        // 8. Contact Form with Validation
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitText = document.getElementById('submitText');
+        const submitSpinner = document.getElementById('submitSpinner');
+        const formStatus = document.getElementById('formStatus');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+            const service = document.getElementById('serviceType').value;
+            const details = document.getElementById('projectDetails').value;
+            
+            // Simple validation
+            if (!name || !email || !service || !details) {
+                formStatus.textContent = "Please fill in all fields.";
+                formStatus.className = "form-status error";
+                return;
+            }
+            
+            // Show loading state
+            submitText.textContent = "Sending...";
+            submitSpinner.style.display = 'block';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Success response
+                formStatus.textContent = "Thank you! Your message has been sent. We'll contact you within 24 hours.";
+                formStatus.className = "form-status success";
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Reset button
+                submitText.textContent = "Send Message";
+                submitSpinner.style.display = 'none';
+                submitBtn.disabled = false;
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    formStatus.className = "form-status";
+                }, 5000);
+            }, 2000);
+        });
+
+        // 9. Back to Top
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 10. Chat Widget
+        document.getElementById('chat-widget').addEventListener('click', () => {
+            alert("Hello! Thanks for your interest. Our team is available Mon-Fri, 9am-6pm. You can also email us at hello@nexusdigital.com");
+        });
+
+        // 11. Newsletter Signup
+        document.querySelector('.newsletter .btn').addEventListener('click', () => {
+            const email = document.getElementById('newsletterEmail').value;
+            if (email && email.includes('@')) {
+                alert(`Thank you for subscribing with ${email}! You'll receive our next update soon.`);
+                document.getElementById('newsletterEmail').value = '';
+            } else {
+                alert("Please enter a valid email address.");
+            }
+        });
+
+        // 12. Initialize skill bars on page load if already in view
+        const aboutSection = document.getElementById('about');
+        const aboutObserver = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting) {
+                document.querySelectorAll('.skill-progress').forEach(el => {
+                    el.style.width = el.dataset.width;
+                });
+            }
+        });
+        aboutObserver.observe(aboutSection);
+
+        // 13. Improve mobile touch experience
+        document.addEventListener('touchstart', function() {}, {passive: true});
+    </script>
+</body>
+</html>
