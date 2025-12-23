@@ -1241,33 +1241,49 @@
 
             <div class="contact-container reveal">
                 <form 
-                      action="https://formspree.io/f/mpqaknkj"
-  method="POST"
-                    class="contact-form glass-card" id="contactForm">
-                    <div class="form-status" id="formStatus"></div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                        <div>
-                            <input type="text" placeholder="Your Name" id="userName" required>
-                        </div>
-                        <div>
-                            <input type="email" placeholder="Your Email" id="userEmail" required>
-                        </div>
-                    </div>
-                    <select id="serviceType">
-                        <option value="">Select Service</option>
-                        <option value="web">Web Development</option>
-                        <option value="design">UI/UX Design</option>
-                        <option value="app">Mobile Application</option>
-                        <option value="seo">SEO Optimization</option>
-                        <option value="ecommerce">E-commerce</option>
-                        <option value="branding">Brand Strategy</option>
-                    </select>
-                    <textarea rows="5" placeholder="Tell us about your project..." id="projectDetails"></textarea>
-                    <button type="submit" class="btn btn-primary" id="submitBtn">
-                        <span class="loading-spinner" id="submitSpinner"></span>
-                        <span id="submitText">Send Message</span>
-                    </button>
-                </form>
+    action="https://formspree.io/f/mpqaknkj"
+    method="POST"
+    class="contact-form glass-card" 
+    id="contactForm"
+>
+    <!-- Status message -->
+    <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+    <!-- Name & Email Fields -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div>
+            <label for="userName" class="sr-only">Your Name</label>
+            <input type="text" placeholder="Your Name" id="userName" name="name" required>
+        </div>
+        <div>
+            <label for="userEmail" class="sr-only">Your Email</label>
+            <input type="email" placeholder="Your Email" id="userEmail" name="email" required>
+        </div>
+    </div>
+
+    <!-- Service Type -->
+    <label for="serviceType" class="sr-only">Select Service</label>
+    <select id="serviceType" name="service">
+        <option value="">Select Service</option>
+        <option value="web">Web Development</option>
+        <option value="design">UI/UX Design</option>
+        <option value="app">Mobile Application</option>
+        <option value="seo">SEO Optimization</option>
+        <option value="ecommerce">E-commerce</option>
+        <option value="branding">Brand Strategy</option>
+    </select>
+
+    <!-- Project Details -->
+    <label for="projectDetails" class="sr-only">Project Details</label>
+    <textarea rows="5" placeholder="Tell us about your project..." id="projectDetails" name="message"></textarea>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary" id="submitBtn">
+        <span class="loading-spinner" id="submitSpinner"></span>
+        <span id="submitText">Send Message</span>
+    </button>
+</form>
+
 
                 <div class="contact-info">
                     <div class="glass-card" style="padding: 30px;">
